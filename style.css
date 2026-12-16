@@ -343,3 +343,7 @@ h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#1A2B3C;letter-spacing:-.02em}
 .site-header nav a.active{color:#111;font-weight:600}
 @media(max-width:1000px){.cards4,.stat-grid,.method-stats.four{grid-template-columns:repeat(2,1fr)}.cards3{grid-template-columns:1fr 1fr}.pdp-grid{grid-template-columns:1fr;gap:28px}.pdp-gallery{position:static}}
 @media(max-width:700px){.cards2,.cards3,.cards4,.stat-grid,.method-stats.four{grid-template-columns:1fr}.founder{flex-direction:column;padding:28px}.ph-stats{gap:28px}.page-hero{padding:80px 0 60px}.contact-form{padding:24px}}
+
+.founder-photo{width:180px;height:180px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:var(--shadow-md)}
+.wide-img{display:block;width:100%;max-width:760px;margin:0 auto 40px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+@media(max-width:700px){.founder-photo{width:130px;height:130px;align-self:center}}
