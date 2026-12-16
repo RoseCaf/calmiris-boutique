@@ -21,7 +21,7 @@ document.querySelectorAll("img[data-img]").forEach(img => {
   const items = ["+58 études", "Certifié CE", "Garantie 30j", "1000+ clients"];
   const block = () => '<div class="trust-content">' + items.map(t =>
     '<div class="trust-item"><span class="trust-icon">✓</span>' + t + '</div><span class="trust-divider"></span>').join("") + "</div>";
-  document.getElementById("marquee").innerHTML = block().repeat(4);
+  const m = document.getElementById("marquee"); if (m) m.innerHTML = block().repeat(4);
 })();
 
 // Avis clients en cartes photo
@@ -34,7 +34,8 @@ document.querySelectorAll("img[data-img]").forEach(img => {
     ["TR", "Thomas R.", "Masque_yeux_chauffant.webp"],
     ["LC", "Laura C.", "Cliente_Masque_auto_chauffant_pour_yeux_secs_et_irrit_s_Calmiris_Paris.webp"]
   ];
-  document.getElementById("ugc").innerHTML = ugc.map(([i, n, f]) =>
+  const u = document.getElementById("ugc"); if (!u) return;
+  u.innerHTML = ugc.map(([i, n, f]) =>
     '<div class="ugc-card"><img loading="lazy" alt="Avis de ' + n + '" src="' + IMG_BASE + f + '">' +
     '<div class="ugc-card-overlay"></div><div class="ugc-card-info">' +
     '<div class="ugc-stars">' + '<span class="ugc-star">★</span>'.repeat(5) + '</div>' +
@@ -61,3 +62,31 @@ document.querySelectorAll("[data-pack]").forEach(b => {
     else say("Le paiement sera bientôt disponible.");
   });
 });
+
+// Page produit : galerie, choix du pack, quantité
+(() => {
+  const buy = document.getElementById("buyBtn");
+  if (!buy) return;
+  const fmt = n => n.toFixed(2).replace(".", ",");
+  const qty = document.getElementById("qty");
+  const packs = document.querySelectorAll('input[name="pack"]');
+  const refresh = () => {
+    const p = document.querySelector('input[name="pack"]:checked');
+    packs.forEach(r => r.closest(".pack").classList.toggle("sel", r.checked));
+    buy.textContent = "Commander · €" + fmt(parseFloat(p.dataset.price) * parseInt(qty.value, 10));
+  };
+  packs.forEach(r => r.addEventListener("change", refresh));
+  document.getElementById("qMinus").onclick = () => { qty.value = Math.max(1, +qty.value - 1); refresh(); };
+  document.getElementById("qPlus").onclick = () => { qty.value = Math.min(10, +qty.value + 1); refresh(); };
+  buy.addEventListener("click", () => {
+    const k = document.querySelector('input[name="pack"]:checked').value;
+    const url = CHECKOUT[k];
+    if (url) window.location.href = url;
+    else say("Le paiement sera bientôt disponible.");
+  });
+  document.querySelectorAll(".thumb").forEach(t => t.addEventListener("click", () => {
+    document.getElementById("mainImg").src = t.dataset.src;
+    document.querySelectorAll(".thumb").forEach(x => x.classList.toggle("on", x === t));
+  }));
+  refresh();
+})();
