@@ -90,37 +90,3 @@ document.querySelectorAll("[data-pack]").forEach(b => {
   }));
   refresh();
 })();
-
-// Avis : défilement automatique (pause au survol / au toucher) + flèches
-(() => {
-  const tracks = document.querySelectorAll("#ugc, .rv-track[data-auto]");
-  tracks.forEach(t => {
-    const c = t.closest(".carousel-container");
-    if (!c) return;
-    let paused = false, dir = 1;
-    ["mouseenter", "touchstart", "focusin"].forEach(e => c.addEventListener(e, () => paused = true, { passive: true }));
-    ["mouseleave", "touchend", "focusout"].forEach(e => c.addEventListener(e, () => setTimeout(() => paused = false, 1500), { passive: true }));
-    setInterval(() => {
-      if (paused || document.hidden) return;
-      const max = c.scrollWidth - c.clientWidth;
-      if (max <= 0) return;
-      c.style.scrollSnapType = "none";
-      c.scrollLeft += dir * 0.9;
-      if (c.scrollLeft >= max - 1) dir = -1;
-      if (c.scrollLeft <= 0) dir = 1;
-    }, 16);
-  });
-  document.querySelectorAll(".ugc-nav-btn").forEach(b => b.addEventListener("click", () => {
-    const c = b.closest("section").querySelector(".carousel-container");
-    c.scrollBy({ left: b.dataset.dir * 420, behavior: "smooth" });
-  }));
-})();
-
-// Barre collante page produit
-(() => {
-  const bar = document.getElementById("stickyBar");
-  if (!bar) return;
-  const buy = document.querySelector(".buybox");
-  const on = () => bar.classList.toggle("visible", buy && buy.getBoundingClientRect().bottom < 0);
-  addEventListener("scroll", on, { passive: true }); on();
-})();
