@@ -350,3 +350,9 @@ h1,h2,h3,h4{font-weight:700;line-height:1.2;color:#1A2B3C;letter-spacing:-.02em}
 
 .card-img{display:block;width:100%;margin-top:22px;border-radius:var(--radius);}
 .cards2{align-items:start}
+
+.cards-rows{display:grid;gap:28px}
+.row-card{display:grid;grid-template-columns:1.1fr 1fr;column-gap:40px;align-items:start}
+.row-card>h3,.row-card>p,.row-card>.res{grid-column:1}
+.row-card>.card-img{grid-column:2;grid-row:1/span 6;margin-top:0;align-self:center}
+@media(max-width:800px){.row-card{grid-template-columns:1fr}.row-card>.card-img{grid-column:1;grid-row:auto;margin-top:22px}}
